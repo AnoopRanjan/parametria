@@ -1,0 +1,2 @@
+# Parametria uses Python 3 standard library modules (http.server, json, math, random, html, urllib)
+# for zero-dependency, fast cold-start serverless execution on Vercel.
