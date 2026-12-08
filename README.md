@@ -31,7 +31,7 @@ For *distribution-sensitive algorithms*—such as **Interpolation Search**, **Qu
 | **Full Thesis** | Static HTML / CSS / JS (`index.html`) | Complete 6-chapter Oxford monograph covering epistemological foundations, parameter taxonomy, Yao/Smoothed extensions, formal theorems, hybrid algorithm engineering, and academic bibliography. |
 | **Solution & Scenarios** | HTML / CSS / JS + Python (`/api/simulate`) | Direct 4-point answer to the research question, **5 detailed real-world scenarios** (Financial Telemetry, E-Commerce Streams, Geo-Spatial Bucketing, Airline Simplex LP, Genomics/CDN), and an interactive Distributional Complexity Simulator. |
 | **Pros & Cons (Important Tab)** | Static HTML / CSS / JS (`index.html`) | Dedicated critical evaluation comparing **6 Pros** (predictive precision, hybrid switching, tighter bounds) against **6 Cons** (loss of worst-case HashDoS security, distribution drift, estimation overhead, intractability), plus a Paradigm Decision Matrix. |
-| **Video Lectures (Python App)** | **Python Web App** (`api/lectures.py` at `/lectures`) | Server-rendered Oxford Video Lecture Theatre hosting embedded explanatory YouTube lectures (Dan Spielman on Smoothed Analysis, MIT 6.046J on Quicksort & Randomization, and foundational complexity walkthroughs) paired with live Python `/api/simulate` experiments. |
+| **Video Lectures (Python App)** | **Python Web App** (`api/lectures.py` at `/lectures`) | Server-rendered Oxford Video Lecture Theatre hosting official free full-course university YouTube lectures (**Stanford CS264 Beyond Worst-Case Analysis** playlist and **MIT OpenCourseWare 6.046J / 6.006** lectures on Quicksort, Universal Hashing, Chaining &amp; Asymptotics) paired with live Python `/api/simulate` experiments. |
 
 ---
 

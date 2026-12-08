@@ -1,8 +1,8 @@
 """
 PARAMETRIA — Oxford Video Lecture Hall & Empirical Python Web Application
 Served natively as a Python Serverless Web Page on Vercel (/lectures -> /api/lectures).
-Hosts the curated embedded YouTube explanatory lectures alongside live Python-backed
-distributional complexity diagnostics.
+Hosts official free university full-course YouTube lectures (Stanford CS264 & MIT OCW)
+alongside live Python-backed distributional complexity diagnostics.
 """
 
 from http.server import BaseHTTPRequestHandler
@@ -12,54 +12,88 @@ import json
 
 LECTURES = [
     {
-        "id": "UGgifI3TvUc",
-        "code": "LECTURE I · STANFORD CS THEORY",
-        "title": "Smoothed Analysis of Numerical Algorithms",
-        "speaker": "Prof. Daniel A. Spielman (Yale University)",
-        "duration": "Colloquium Lecture",
-        "relevance": "Core Thesis Pillar — Explains why worst-case exponential bounds (e.g., Simplex on Klee–Minty cubes) collapse to polynomial time when parameterized by input perturbation variance sigma.",
-        "thesis_link": "Chapter III & Scenario 4",
-        "key_takeaway": "Complexity is governed by max_x E[T(x + N(0, sigma^2))], directly introducing variance sigma as an explicit complexity parameter.",
+        "id": "A3K_GU1ito0",
+        "embed_url": "https://www.youtube.com/embed/videoseries?list=PLEGCF-WLh2RL8jsZpaf2tLHa5LotFEt5b",
+        "watch_url": "https://www.youtube.com/playlist?list=PLEGCF-WLh2RL8jsZpaf2tLHa5LotFEt5b",
+        "official_url": "https://timroughgarden.org/f14/f14.html",
+        "official_source": "Stanford University CS264 (Full Course Playlist)",
+        "code": "COURSE I · STANFORD CS264 (FULL COURSE)",
+        "title": "Beyond Worst-Case Analysis (Lecture 1: Three Motivating Examples + Full Playlist)",
+        "speaker": "Prof. Tim Roughgarden (Stanford University)",
+        "duration": "Full University Course (20 Lectures)",
+        "relevance": "Core Thesis Course — Official Stanford CS264 graduate course directly addressing why worst-case complexity fails to capture real-world input distributions, smoothed noise sigma, and instance structure.",
+        "thesis_link": "Chapters I–III & Scenario 4",
+        "key_takeaway": "Introduces Smoothed Analysis, parameterized complexity, and semi-random input models as rigorous alternatives to pure worst-case bounds.",
     },
     {
         "id": "vK_q-C-kXhs",
-        "code": "LECTURE II · MIT 6.046J (FALL 2005)",
-        "title": "Quicksort, Randomized Algorithms & Expected Complexity",
+        "embed_url": "https://www.youtube.com/embed/vK_q-C-kXhs?rel=0",
+        "watch_url": "https://www.youtube.com/watch?v=vK_q-C-kXhs",
+        "official_url": "https://ocw.mit.edu/courses/6-046j-introduction-to-algorithms-sma-5503-fall-2005/",
+        "official_source": "MIT OpenCourseWare 6.046J (Fall 2005)",
+        "code": "COURSE II · MIT OCW 6.046J (LECTURE 4)",
+        "title": "Quicksort & Randomized Algorithms — Expected Complexity Analysis",
         "speaker": "Prof. Charles E. Leiserson (MIT OpenCourseWare)",
-        "duration": "Full University Lecture",
-        "relevance": "Demonstrates indicator random variable expectation analysis and why distributional assumptions over pivot/input permutations separate O(n log n) from O(n^2).",
+        "duration": "Full University Lecture (~80 min)",
+        "relevance": "Official MIT OpenCourseWare lecture deriving expected O(n log n) performance via indicator random variables and contrasting input-order sensitivity against algorithmic randomization.",
         "thesis_link": "Chapter IV & Scenario 2",
-        "key_takeaway": "When input randomness is absent, algorithmic randomization restores uniform-like expectation; when duplicates follow Zipf skew, entropy H(X) refines the bound further.",
+        "key_takeaway": "Shows how deterministic Quicksort depends strictly on input permutation distribution while randomizing pivots decouples runtime from order skew.",
+    },
+    {
+        "id": "s7QSM_hlS1U",
+        "embed_url": "https://www.youtube.com/embed/s7QSM_hlS1U?rel=0",
+        "watch_url": "https://www.youtube.com/watch?v=s7QSM_hlS1U",
+        "official_url": "https://ocw.mit.edu/courses/6-046j-introduction-to-algorithms-sma-5503-fall-2005/",
+        "official_source": "MIT OpenCourseWare 6.046J (Fall 2005)",
+        "code": "COURSE III · MIT OCW 6.046J (LECTURE 8)",
+        "title": "Universal Hashing & Perfect Hashing — Defeating Skewed Key Distributions",
+        "speaker": "Prof. Charles E. Leiserson (MIT OpenCourseWare)",
+        "duration": "Full University Lecture (~80 min)",
+        "relevance": "Directly explains why deterministic hashing collapses to Theta(n) on clustered or adversarial key distributions and proves how universal hash families restore O(1) expected chain length.",
+        "thesis_link": "Chapter IV & Scenario 3",
+        "key_takeaway": "Formalizes distribution-independent expected lookup guarantees without relying on fragile uniform-key assumptions.",
+    },
+    {
+        "id": "0M_kIqhwbFo",
+        "embed_url": "https://www.youtube.com/embed/0M_kIqhwbFo?rel=0",
+        "watch_url": "https://www.youtube.com/watch?v=0M_kIqhwbFo",
+        "official_url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/",
+        "official_source": "MIT OpenCourseWare 6.006 (Fall 2011)",
+        "code": "COURSE IV · MIT OCW 6.006 (LECTURE 8)",
+        "title": "Hashing with Chaining & Simple Uniform Hashing Assumption (SUHA)",
+        "speaker": "Prof. Erik Demaine (MIT OpenCourseWare)",
+        "duration": "Full University Lecture (~50 min)",
+        "relevance": "Official MIT 6.006 full-course lecture analyzing expected vs. worst-case chaining costs, load factor alpha = n/m, and exactly where the Simple Uniform Hashing Assumption breaks down.",
+        "thesis_link": "Chapter II & Scenario 3",
+        "key_takeaway": "Demonstrates why naive O(1 + alpha) bounds depend critically on distributional uniformity across buckets.",
     },
     {
         "id": "cNB2lADK3_s",
-        "code": "LECTURE III · MIT 6.046J (SPRING 2015)",
-        "title": "Randomization: Matrix Multiply & Quicksort Analysis",
+        "embed_url": "https://www.youtube.com/embed/cNB2lADK3_s?rel=0",
+        "watch_url": "https://www.youtube.com/watch?v=cNB2lADK3_s",
+        "official_url": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/",
+        "official_source": "MIT OpenCourseWare 6.046J (Spring 2015)",
+        "code": "COURSE V · MIT OCW 6.046J (LECTURE 6)",
+        "title": "Randomization: Matrix Multiply & Quicksort Probabilistic Bounds",
         "speaker": "Prof. Srinivas Devadas (MIT OpenCourseWare)",
-        "duration": "Full University Lecture",
-        "relevance": "Formalizes the distinction between worst-case input distribution assumptions (average-case) and internal algorithmic randomization (distributional invariance).",
-        "thesis_link": "Chapter II & Pros/Cons Debate",
-        "key_takeaway": "Highlights the epistemic risk of assuming uniform input distributions versus designing distribution-oblivious randomized guarantees.",
+        "duration": "Full University Lecture (~80 min)",
+        "relevance": "Formalizes high-probability vs. expected-case bounds and compares worst-case input distribution assumptions against internal algorithmic randomness.",
+        "thesis_link": "Chapter III & Pros/Cons Debate",
+        "key_takeaway": "Clarifies the crucial distinction between assuming benign input distributions versus engineering distribution-oblivious guarantees.",
     },
     {
-        "id": "7uK2ZJ3bCko",
-        "code": "LECTURE IV · FOUNDATIONAL COMPLEXITY",
-        "title": "Worst-Case, Best-Case, and Average-Case Efficiencies",
-        "speaker": "Monalisa CS Academic Series",
-        "duration": "Conceptual Deep Dive",
-        "relevance": "Walks step-by-step through probability-weighted expectation E[T(n)] = sum p_i * C_i, demonstrating how non-uniform query probabilities shift average cost.",
+        "id": "ZA-tUyM_y7s",
+        "embed_url": "https://www.youtube.com/embed/ZA-tUyM_y7s?rel=0",
+        "watch_url": "https://www.youtube.com/watch?v=ZA-tUyM_y7s",
+        "official_url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/",
+        "official_source": "MIT OpenCourseWare 6.006 (Fall 2011)",
+        "code": "COURSE VI · MIT OCW 6.006 (LECTURE 1)",
+        "title": "Algorithms and Computation — Asymptotic Models & Complexity Foundations",
+        "speaker": "Prof. Erik Demaine & Prof. Srini Devadas (MIT OpenCourseWare)",
+        "duration": "Full University Lecture (~50 min)",
+        "relevance": "Official MIT OpenCourseWare course introduction establishing asymptotic analysis, input-size scaling, and algorithmic complexity foundations.",
         "thesis_link": "Chapter I & Synopsis",
-        "key_takeaway": "Even in elementary sequential search, shifting hit-probability p or target skew alters expected comparisons by constant or asymptotic factors.",
-    },
-    {
-        "id": "5g7K86jYto8",
-        "code": "LECTURE V · ALGORITHMIC FOUNDATIONS",
-        "title": "Best Case, Worst Case and Average Case Analysis",
-        "speaker": "CodeWithHarry CS Series",
-        "duration": "Visual Primer",
-        "relevance": "Provides an intuitive geometric walkthrough of why a single Big-O curve cannot capture real-world input variance.",
-        "thesis_link": "Synopsis & Introductory Framing",
-        "key_takeaway": "Establishes the foundational vocabulary before introducing parametric distribution families.",
+        "key_takeaway": "Sets the baseline O(f(n)) framework before introducing parametric input distribution dependencies.",
     },
 ]
 
@@ -74,7 +108,7 @@ def render_lecture_page() -> str:
             f'<button class="ox-lecture-btn{active_cls}" data-idx="{idx}" type="button">'
             f'<span class="ox-lecture-meta">{html.escape(lec["code"])}</span>'
             f'<span class="ox-lecture-title">{html.escape(lec["title"])}</span>'
-            f'<span class="ox-lecture-meta">{html.escape(lec["speaker"])}</span>'
+            f'<span class="ox-lecture-meta">{html.escape(lec["speaker"])} &middot; {html.escape(lec["duration"])}</span>'
             f"</button>"
         )
 
@@ -126,7 +160,7 @@ def render_lecture_page() -> str:
       </a>
       <div class="ox-badge-stack">
         <span class="ox-pill-badge"><span class="ox-dot-live"></span> Python Web App Active</span>
-        <span class="ox-pill-badge">Video Lecture Hall &amp; Live Lab</span>
+        <span class="ox-pill-badge">Official Free University Courses</span>
       </div>
     </div>
   </header>
@@ -146,21 +180,21 @@ def render_lecture_page() -> str:
   <section class="ox-hero-banner">
     <div class="ox-hero-inner">
       <div>
-        <div class="ox-breadcrumb">Parametria &rsaquo; Python Web Application &rsaquo; Curated YouTube Video Lectures</div>
+        <div class="ox-breadcrumb">Parametria &rsaquo; Python Web Application &rsaquo; Official Free University Courses</div>
         <h2 class="ox-hero-title">Oxford Video Lecture Theatre &amp; Live Python Complexity Laboratory</h2>
         <p class="ox-hero-lead">
           This dedicated page is dynamically rendered by the <strong>Python Web Application</strong>
-          (<span class="ox-mono">api/lectures.py</span>) and paired with the live Python simulation engine
-          (<span class="ox-mono">api/simulate.py</span>). Watch the foundational university lectures below and
-          immediately verify their distributional theorems using live Python benchmarks.
+          (<span class="ox-mono">api/lectures.py</span>) and features exclusively free, official university full-course
+          lectures uploaded on YouTube from <strong>Stanford University (CS264)</strong> and
+          <strong>MIT OpenCourseWare (6.046J &amp; 6.006)</strong>, paired with our live Python simulation engine.
         </p>
       </div>
       <div class="ox-dossier-card">
         <h3>Lecture Hall Dossier</h3>
         <ul class="ox-meta-list">
           <li><span class="ox-meta-label">Runtime</span><span class="ox-meta-val">Python Serverless (Vercel)</span></li>
-          <li><span class="ox-meta-label">Curated Lectures</span><span class="ox-meta-val">{len(LECTURES)} Embedded Videos</span></li>
-          <li><span class="ox-meta-label">Primary Seminar</span><span class="ox-meta-val">Smoothed Analysis (Spielman)</span></li>
+          <li><span class="ox-meta-label">Course Sources</span><span class="ox-meta-val">Stanford CS264 &amp; MIT OCW</span></li>
+          <li><span class="ox-meta-label">Curated Modules</span><span class="ox-meta-val">{len(LECTURES)} Official Full Lectures</span></li>
           <li><span class="ox-meta-label">Empirical Engine</span><span class="ox-meta-val">GET /api/simulate</span></li>
         </ul>
       </div>
@@ -169,7 +203,7 @@ def render_lecture_page() -> str:
 
   <main class="ox-main">
     <div class="ox-section-header">
-      <h2>I. Embedded Explanatory YouTube Lectures</h2>
+      <h2>I. Official Free University Full-Course Lectures (YouTube)</h2>
       <span class="ox-section-ref">PYTHON SERVER-RENDERED STREAM</span>
     </div>
 
@@ -178,7 +212,7 @@ def render_lecture_page() -> str:
         <div class="ox-aspect-16x9">
           <iframe
             id="yt-player"
-            src="https://www.youtube.com/embed/{html.escape(featured['id'])}?rel=0"
+            src="{html.escape(featured['embed_url'])}"
             title="{html.escape(featured['title'])}"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             referrerpolicy="strict-origin-when-cross-origin"
@@ -188,26 +222,29 @@ def render_lecture_page() -> str:
         <div class="ox-video-caption">
           <span class="ox-chapter-kicker" id="lec-code">{html.escape(featured['code'])}</span>
           <h3 id="lec-title">{html.escape(featured['title'])}</h3>
-          <p id="lec-speaker" style="margin:0 0 0.5rem; color:#e7d4ab; font-weight:600;">{html.escape(featured['speaker'])}</p>
+          <p id="lec-speaker" style="margin:0 0 0.5rem; color:#e7d4ab; font-weight:600;">{html.escape(featured['speaker'])} &middot; {html.escape(featured['official_source'])}</p>
           <p id="lec-relevance" style="margin:0 0 0.75rem; color:#e2e8f0; font-size:0.95rem;">{html.escape(featured['relevance'])}</p>
           <div style="display:flex; flex-wrap:wrap; gap:0.75rem; align-items:center; justify-content:space-between; border-top:1px solid rgba(197,160,89,0.35); padding-top:0.75rem;">
-            <span id="lec-takeaway" style="font-size:0.86rem; color:#cbd5e1;"><strong>Thesis Link:</strong> {html.escape(featured['thesis_link'])} &mdash; {html.escape(featured['key_takeaway'])}</span>
-            <a id="lec-external" class="ox-btn ox-btn-gold" href="https://www.youtube.com/watch?v={html.escape(featured['id'])}" target="_blank" rel="noopener noreferrer">Open on YouTube &nearr;</a>
+            <span id="lec-takeaway" style="font-size:0.86rem; color:#cbd5e1; flex:1 1 280px;"><strong>Thesis Link:</strong> {html.escape(featured['thesis_link'])} &mdash; {html.escape(featured['key_takeaway'])}</span>
+            <div style="display:flex; gap:0.55rem; flex-wrap:wrap;">
+              <a id="lec-official" class="ox-btn" style="border-color:#c5a059;" href="{html.escape(featured['official_url'])}" target="_blank" rel="noopener noreferrer">Official Course Site &nearr;</a>
+              <a id="lec-external" class="ox-btn ox-btn-gold" href="{html.escape(featured['watch_url'])}" target="_blank" rel="noopener noreferrer">Watch on YouTube &nearr;</a>
+            </div>
           </div>
         </div>
       </div>
 
       <aside class="ox-playlist-card">
-        <h3 style="margin-top:0;">Select Lecture Module</h3>
+        <h3 style="margin-top:0;">Official University Course Modules</h3>
         <p style="font-size:0.88rem; color:var(--ox-muted); margin-top:0;">
-          Choose any lecture below to load the embedded YouTube seminar and its synchronized thesis commentary.
+          All modules below are full-length official university lectures released free on YouTube by Stanford University and MIT OpenCourseWare.
         </p>
         {playlist_html}
         <div class="ox-callout gold" style="margin-bottom:0;">
           <div class="ox-callout-title">Cross-Reference with Thesis</div>
           <p style="margin:0; font-size:0.88rem;">
-            Pair Lecture I (<em>Smoothed Analysis</em>) with <a href="/?tab=scenarios">Scenario 4</a> and
-            Lecture II (<em>MIT Quicksort</em>) with <a href="/?tab=scenarios">Scenario 2</a> for complete mathematical proofs.
+            Pair Course I (<em>Stanford CS264</em>) with <a href="/?tab=scenarios">Scenario 4</a> and
+            Courses II&ndash;IV (<em>MIT 6.046J / 6.006</em>) with <a href="/?tab=scenarios">Scenarios 2 &amp; 3</a>.
           </p>
         </div>
       </aside>
@@ -285,6 +322,7 @@ def render_lecture_page() -> str:
     const speakerEl = document.getElementById('lec-speaker');
     const relEl = document.getElementById('lec-relevance');
     const takeEl = document.getElementById('lec-takeaway');
+    const officialEl = document.getElementById('lec-official');
     const extEl = document.getElementById('lec-external');
 
     document.querySelectorAll('.ox-lecture-btn').forEach(btn => {{
@@ -292,14 +330,15 @@ def render_lecture_page() -> str:
         const lec = LECTURES[Number(btn.dataset.idx)];
         document.querySelectorAll('.ox-lecture-btn').forEach(b => b.classList.remove('is-active'));
         btn.classList.add('is-active');
-        player.src = 'https://www.youtube.com/embed/' + encodeURIComponent(lec.id) + '?rel=0';
+        player.src = lec.embed_url;
         player.title = lec.title;
         codeEl.textContent = lec.code;
         titleEl.textContent = lec.title;
-        speakerEl.textContent = lec.speaker;
+        speakerEl.textContent = lec.speaker + ' \u00b7 ' + lec.official_source;
         relEl.textContent = lec.relevance;
         takeEl.innerHTML = '<strong>Thesis Link:</strong> ' + lec.thesis_link + ' &mdash; ' + lec.key_takeaway;
-        extEl.href = 'https://www.youtube.com/watch?v=' + encodeURIComponent(lec.id);
+        officialEl.href = lec.official_url;
+        extEl.href = lec.watch_url;
       }});
     }});
 

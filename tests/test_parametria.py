@@ -197,11 +197,20 @@ def test_lectures_http_handler_renders_oxford_youtube_page():
     assert "PARAMETRIA" in body
     assert "/css/oxford.css" in parser.hrefs
     assert len(parser.iframe_srcs) == 1
-    assert "youtube.com/embed/UGgifI3TvUc" in parser.iframe_srcs[0]
+    assert "youtube.com/embed/videoseries?list=PLEGCF-WLh2RL8jsZpaf2tLHa5LotFEt5b" in parser.iframe_srcs[0]
 
-    # All 5 curated YouTube IDs must appear in embedded LECTURES JSON
-    for vid in ("UGgifI3TvUc", "vK_q-C-kXhs", "cNB2lADK3_s", "7uK2ZJ3bCko", "5g7K86jYto8"):
-        assert vid in body
+    # All 6 official university full-course IDs / playlist & official course links must appear
+    for token in (
+        "PLEGCF-WLh2RL8jsZpaf2tLHa5LotFEt5b",
+        "vK_q-C-kXhs",
+        "s7QSM_hlS1U",
+        "0M_kIqhwbFo",
+        "cNB2lADK3_s",
+        "ZA-tUyM_y7s",
+        "ocw.mit.edu",
+        "timroughgarden.org",
+    ):
+        assert token in body
 
     # Inline script getElementById references must match rendered HTML IDs
     assert parser.scripts, "Expected inline script in Python-rendered lecture page"
